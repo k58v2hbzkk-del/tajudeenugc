@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The AI UGC Kit — by Tajudeen</title>
+<meta name="description" content="A free step-by-step kit for making talking AI creator videos: script, face, voice, edit. {{N_PROMPTS}} copy-ready prompts and a PDF playbook.">
+<meta name="theme-color" content="#08070a">
+<meta property="og:title" content="The AI UGC Kit — by Tajudeen">
+<meta property="og:description" content="Make a talking AI creator video from a blank page. {{N_CHAPTERS}} chapters, {{N_STEPS}} steps, {{N_PROMPTS}} prompts. Free.">
+<meta property="og:image" content="assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@Tajudeen">
+<link rel="icon" href="assets/pfp.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08070a; --bg2:#111014; --card:#16141a; --line:#2a2630;
+  --ink:#f4efe6; --mute:#a59e93; --dim:#6f6a63;
+  --gold:#e8b84a; --gold2:#f7d987; --goldd:#9c7424;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.mono{font-family:"JetBrains Mono",monospace}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--gold);color:#000;padding:8px 12px;border-radius:8px;z-index:99}
+
+/* grain + glow */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glow{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
+main,header,footer{position:relative;z-index:1}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(8,7,10,.72);border-bottom:1px solid rgba(255,255,255,.05)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.brand img{width:30px;height:30px;border-radius:50%}
+.brand small{color:var(--mute);font-weight:500}
+.navlinks{display:flex;gap:6px;align-items:center}
+.navlinks a{text-decoration:none;font-size:14px;color:var(--mute);padding:8px 12px;border-radius:99px}
+.navlinks a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:600 15px "Inter Tight",sans-serif;text-decoration:none;padding:14px 22px;border-radius:99px;transition:transform .2s,box-shadow .2s,background .2s,opacity .2s;white-space:nowrap}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#140f04;box-shadow:0 8px 30px -8px rgba(232,184,74,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 40px -10px rgba(232,184,74,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn[disabled]{opacity:.35;cursor:not-allowed;transform:none!important;box-shadow:none}
+.navlinks .btn{padding:9px 16px;font-size:14px;color:#140f04}
+
+/* hero */
+.hero{position:relative;padding:64px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--gold2);border:1px solid rgba(232,184,74,.3);background:rgba(232,184,74,.06);padding:6px 12px;border-radius:99px;margin-bottom:22px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-size:clamp(44px,8.4vw,96px);line-height:.92;letter-spacing:-.045em;font-weight:800}
+h1 .serif{font-weight:400;letter-spacing:-.02em}
+.marker{position:relative;display:inline-block;z-index:0;padding:0 .08em;color:#140f04}
+.marker::before{content:"";position:absolute;inset:.08em -.06em .02em;background:var(--gold);transform:rotate(-2.5deg) scaleX(0);transform-origin:left;border-radius:6px;z-index:-1;animation:mark .9s .5s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes mark{to{transform:rotate(-2.5deg) scaleX(1)}}
+.lede{margin-top:22px;font-size:clamp(17px,2.2vw,20px);color:var(--mute);max-width:520px}
+.lede b{color:var(--ink);font-weight:600}
+.cta-row{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.stats{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.stats div{font-size:13px;color:var(--mute)}
+.stats b{display:block;font-size:30px;color:var(--ink);letter-spacing:-.03em;line-height:1.1}
+
+/* 3D stage */
+.stage{position:relative;height:560px;perspective:1200px}
+.rig{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out}
+.phone{position:absolute;left:50%;top:50%;width:250px;height:510px;margin:-255px 0 0 -125px;border-radius:40px;background:#000;padding:10px;
+  box-shadow:0 0 0 1.5px #2c2933,0 0 0 7px #121116,0 50px 90px -30px rgba(0,0,0,.9),0 0 120px -40px rgba(232,184,74,.35);transform:translateZ(40px) rotateY(-14deg) rotateX(6deg);transform-style:preserve-3d}
+.screen{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;background:radial-gradient(120% 80% at 70% 10%,#5a4330 0%,#2b2019 45%,#141011 100%)}
+.screen .notch{position:absolute;top:8px;left:50%;width:84px;height:24px;margin-left:-42px;background:#000;border-radius:20px;z-index:5}
+.creator{position:absolute;left:50%;bottom:0;width:190px;margin-left:-95px;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(.6deg)}}
+.creator .head{width:96px;height:118px;margin:0 auto;border-radius:48% 48% 44% 44%;background:linear-gradient(160deg,#c9906a,#8c5a3d);position:relative;box-shadow:inset -10px -8px 20px rgba(0,0,0,.25)}
+.creator .hair{position:absolute;top:-10px;left:-8px;right:-8px;height:62px;border-radius:50px 50px 18px 18px;background:#1b1410}
+.creator .eye{position:absolute;top:56px;width:9px;height:9px;border-radius:50%;background:#1b1410;animation:blink 5s infinite}
+.creator .eye.l{left:28px}.creator .eye.r{right:28px}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.creator .mouth{position:absolute;left:50%;top:86px;width:22px;height:7px;margin-left:-11px;border-radius:0 0 12px 12px;background:#4b2419;animation:talk .32s infinite alternate}
+@keyframes talk{to{height:12px}}
+.creator .neck{width:40px;height:22px;margin:-4px auto 0;background:#9f6a4a}
+.creator .body{width:190px;height:150px;border-radius:80px 80px 0 0;background:linear-gradient(180deg,#e8b84a,#b88a2c)}
+.ui-top{position:absolute;top:42px;left:14px;right:14px;display:flex;align-items:center;gap:8px;z-index:4;font-size:11px;font-weight:600}
+.ui-top .av{width:26px;height:26px;border-radius:50%;background:#000;border:1.5px solid var(--gold)}
+.ui-top .fol{margin-left:auto;border:1px solid rgba(255,255,255,.6);border-radius:6px;padding:2px 8px;font-size:10px}
+.cap{position:absolute;left:12px;right:12px;bottom:120px;text-align:center;z-index:4;font-weight:800;font-size:21px;line-height:1.12;letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.cap span{opacity:.18;transition:opacity .15s,color .15s}
+.cap span.on{opacity:1}
+.cap span.hot{color:var(--gold2)}
+.side{position:absolute;right:10px;bottom:150px;display:flex;flex-direction:column;gap:14px;z-index:4}
+.side i{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(4px)}
+.bar{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);z-index:6;width:0}
+
+.float{position:absolute;background:rgba(22,20,26,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;font-size:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);transform-style:preserve-3d}
+.float .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.f1{left:0;top:58px;width:190px;transform:translateZ(110px) rotate(-6deg)}
+.f1 .row{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+.f1 .row span:last-child{color:var(--gold2)}
+.f2{right:-4px;top:30px;transform:translateZ(150px) rotate(5deg)}
+.f2 .sheet{display:flex;gap:6px}
+.f2 .sheet div{width:40px;height:52px;border-radius:8px;background:linear-gradient(160deg,#3a2c22,#1d1714);position:relative;overflow:hidden}
+.f2 .sheet div::after{content:"";position:absolute;left:50%;top:12px;width:20px;height:24px;margin-left:-10px;border-radius:50%;background:#b07b58}
+.f2 .sheet div:nth-child(2)::after{margin-left:-6px;width:17px}.f2 .sheet div:nth-child(3)::after{margin-left:-2px;width:13px}
+.f3{right:6px;bottom:96px;transform:translateZ(90px) rotate(-3deg);display:flex;align-items:center;gap:10px}
+.wave{display:flex;gap:2px;align-items:center;height:22px}
+.wave i{width:3px;background:var(--gold);border-radius:2px;animation:wv 1s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.3)}}
+.f4{left:16px;bottom:58px;transform:translateZ(130px) rotate(4deg)}
+.f4 .clips{display:flex;gap:4px;margin-top:2px}
+.f4 .clips i{width:28px;height:36px;border-radius:5px;background:linear-gradient(180deg,#5a4330,#1c1512);border:1px solid rgba(232,184,74,.35)}
+.f4 .clips i:nth-child(2){border-color:var(--gold)}
+.arrow{position:absolute;left:150px;top:182px;width:90px;transform:translateZ(120px);opacity:.9}
+
+/* pfp peeking */
+.peek{position:absolute;right:-26px;top:200px;transform:rotate(-100deg);z-index:2;display:flex;flex-direction:column;align-items:center}
+.peek img{width:92px;height:92px;border-radius:50%;box-shadow:0 0 0 3px var(--bg),0 0 40px -6px rgba(232,184,74,.6)}
+.tag{display:inline-block;background:var(--ink);color:#111;font-weight:700;font-size:12px;padding:4px 10px;border-radius:99px;margin-top:6px;transform:rotate(100deg) translate(30px,6px)}
+
+/* marquee */
+.strip{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:16px 0;margin-top:30px}
+.track{display:flex;gap:40px;width:max-content;animation:mq 30s linear infinite}
+.track span{font-size:clamp(20px,3vw,28px);font-weight:700;letter-spacing:-.03em;white-space:nowrap;display:flex;align-items:center;gap:40px;color:var(--mute)}
+.track span em{color:var(--ink);font-style:normal}
+.track span::after{content:"✦";color:var(--gold);font-size:.7em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:96px 0}
+.sec-k{font-size:13px;color:var(--gold2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+h2{font-size:clamp(36px,6vw,64px);line-height:.98;letter-spacing:-.04em;font-weight:800;max-width:780px}
+.sec-sub{color:var(--mute);margin-top:16px;max-width:560px;font-size:17px}
+
+.chapters{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:44px}
+.ch{position:relative;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:24px;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s;transform-style:preserve-3d}
+.ch:hover{border-color:rgba(232,184,74,.45)}
+.ch .num{font-family:"Instrument Serif",serif;font-style:italic;font-size:56px;line-height:1;color:var(--gold);opacity:.9}
+.ch h3{font-size:21px;letter-spacing:-.02em;margin-top:10px;line-height:1.2}
+.ch p{color:var(--mute);margin-top:6px;font-size:15px}
+.ch .meta{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.pill{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+.ch .lock{position:absolute;right:20px;top:22px;color:var(--dim)}
+
+/* unlock */
+.unlock{position:relative;overflow:hidden}
+.unlock-box{position:relative;margin-top:40px;background:linear-gradient(180deg,#141217,#0d0c10);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,4vw,40px);overflow:hidden}
+.unlock-box::before{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1px;background:linear-gradient(140deg,rgba(232,184,74,.6),transparent 35%,transparent 65%,rgba(232,184,74,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.prog .track2{flex:1;height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.prog .fill{height:100%;width:0;background:linear-gradient(90deg,var(--goldd),var(--gold2));border-radius:9px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.prog span{font-size:13px;color:var(--mute);white-space:nowrap}
+.step{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line);transition:opacity .3s}
+.step:first-of-type{border-top:0}
+.step.wait{opacity:.38;pointer-events:none}
+.dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-weight:700;color:var(--mute);transition:all .3s}
+.step.done .dot{background:var(--gold);border-color:var(--gold);color:#140f04}
+.step.active .dot{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 0 6px rgba(232,184,74,.1)}
+.step h3{font-size:20px;letter-spacing:-.02em}
+.step p{color:var(--mute);font-size:15px;margin-top:4px}
+.field{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.field input{flex:1 1 240px;min-width:0;background:#0a090c;border:1px solid var(--line);color:var(--ink);font:15px "Inter Tight",sans-serif;padding:14px 16px;border-radius:14px;outline:none;transition:border-color .2s}
+.field input:focus{border-color:var(--gold)}
+.msg{font-size:13px;margin-top:8px;min-height:18px}
+.msg.err{color:#ff8a7a}.msg.ok{color:var(--gold2)}
+.step .row-btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+
+/* guide */
+#guide{display:none}
+#guide.open{display:block;animation:rise .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.guide-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.acc{margin-top:36px;display:flex;flex-direction:column;gap:12px}
+details.gch{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+details.gch[open]{border-color:rgba(232,184,74,.4)}
+details.gch summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:20px 22px}
+details.gch summary::-webkit-details-marker{display:none}
+details.gch summary .num{font-family:"Instrument Serif",serif;font-style:italic;font-size:36px;color:var(--gold);line-height:1}
+details.gch summary h3{font-size:19px;letter-spacing:-.02em;line-height:1.25}
+details.gch summary p{font-size:14px;color:var(--mute);margin-top:2px}
+details.gch summary .plus{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s}
+details.gch[open] summary .plus{transform:rotate(45deg);border-color:var(--gold);color:var(--gold)}
+.gbody{padding:0 22px 24px}
+.gstep{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-top:1px dashed var(--line)}
+.gstep .i{font:500 12px "JetBrains Mono",monospace;color:var(--gold);padding-top:3px}
+.gstep b{display:block;font-size:16px}
+.gstep span{color:var(--mute);font-size:15px}
+.prompt{margin-top:14px;background:#0b0a0d;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.prompt .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--gold2);letter-spacing:.06em;text-transform:uppercase}
+.prompt pre{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;font:13px/1.6 "JetBrains Mono",monospace;color:#d9d2c6;padding:14px}
+.copy{background:rgba(232,184,74,.1);border:1px solid rgba(232,184,74,.35);color:var(--gold2);font:600 12px "Inter Tight",sans-serif;padding:5px 12px;border-radius:99px;cursor:pointer;text-transform:none;letter-spacing:0}
+.copy.ok{background:var(--gold);color:#140f04}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.box h3{font-size:20px;letter-spacing:-.02em;margin-bottom:12px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-size:15px;cursor:pointer;border-top:1px dashed var(--line)}
+.check label:first-of-type{border-top:0}
+.check input{appearance:none;-webkit-appearance:none;flex:0 0 20px;width:20px;height:20px;border:1.5px solid var(--dim);border-radius:6px;margin-top:1px;display:grid;place-items:center;cursor:pointer}
+.check input:checked{background:var(--gold);border-color:var(--gold)}
+.check input:checked::after{content:"✓";color:#140f04;font-size:13px;font-weight:800}
+.check input:checked + span{color:var(--dim);text-decoration:line-through}
+.rules li{list-style:none;padding:9px 0 9px 22px;position:relative;color:var(--mute);font-size:15px;border-top:1px dashed var(--line)}
+.rules li:first-child{border-top:0}
+.rules li::before{content:"";position:absolute;left:0;top:17px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+
+footer{border-top:1px solid var(--line);padding:40px 0 60px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .brand img{width:40px;height:40px}
+footer p{color:var(--dim);font-size:13px}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .stage{height:520px;margin-top:10px}
+  .chapters,.extras{grid-template-columns:1fr}
+  .navlinks a:not(.btn){display:none}
+}
+@media (max-width:480px){
+  .wrap{width:calc(100% - 32px)}
+  .hero{padding-top:40px}
+  .stage{height:480px;transform:scale(.9);transform-origin:top center;margin-bottom:-40px}
+  .f1{left:-6px;width:170px}.f2{right:6px}
+  .peek{right:-34px}
+  .stats{gap:20px}
+  .stats b{font-size:26px}
+  section{padding:72px 0}
+  details.gch summary{padding:18px 16px;gap:12px}
+  .gbody{padding:0 16px 20px}
+  .brand small{display:none}
+  .cta-row .btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .marker::before{transform:rotate(-2.5deg)}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#main"><img src="assets/pfp.svg" alt=""><span>Tajudeen <small>/ AI UGC Kit</small></span></a>
+    <div class="navlinks">
+      <a href="#inside">Inside the kit</a>
+      <a href="#unlock">How to unlock</a>
+      <a class="btn btn-gold" href="#unlock">Get it free</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero">
+  <div class="glow" style="width:520px;height:520px;right:-120px;top:-80px;background:rgba(232,184,74,.16)"></div>
+  <div class="glow" style="width:360px;height:360px;left:-160px;top:260px;background:rgba(156,116,36,.14)"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><i></i> Free · {{N_CHAPTERS}} chapters · PDF playbook</div>
+      <h1>AI creators that feel <span class="marker serif">real.</span></h1>
+      <p class="lede">The AI UGC Kit takes you from a blank page to a <b>talking AI creator video</b>: the script, a face you can reuse, a voice that stays the same, and an edit that feels human. <b>{{N_PROMPTS}} copy-ready prompts</b> included.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#unlock">Get the free kit →</a>
+        <a class="btn btn-ghost" href="#inside">See what's inside</a>
+      </div>
+      <div class="stats">
+        <div><b data-count="{{N_CHAPTERS}}">0</b>chapters</div>
+        <div><b data-count="{{N_STEPS}}">0</b>steps</div>
+        <div><b data-count="{{N_PROMPTS}}">0</b>prompts</div>
+      </div>
+    </div>
+
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="rig" id="rig">
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"></div>
+            <div class="ui-top"><div class="av"></div><span>your.creator</span><span class="fol">Follow</span></div>
+            <div class="creator">
+              <div class="head"><div class="hair"></div><div class="eye l"></div><div class="eye r"></div><div class="mouth"></div></div>
+              <div class="neck"></div><div class="body"></div>
+            </div>
+            <div class="side"><i></i><i></i><i></i></div>
+            <div class="cap" id="cap"></div>
+            <div class="bar" id="bar"></div>
+          </div>
+        </div>
+
+        <div class="float f1">
+          <div class="k">Identity card</div>
+          <div class="row"><span>Hair</span><span>short, black</span></div>
+          <div class="row"><span>Signature</span><span>gold hoops</span></div>
+          <div class="row"><span>Light</span><span>window, left</span></div>
+          <div class="row" style="border:0"><span>Face</span><span>locked ✓</span></div>
+        </div>
+        <div class="float f2"><div class="k">Character sheet</div><div class="sheet"><div></div><div></div><div></div></div></div>
+        <div class="float f3"><div><div class="k" style="margin:0 0 4px">Voice</div><span style="color:var(--gold2)">same every clip</span></div><div class="wave">{{WAVE}}</div></div>
+        <div class="float f4"><div class="k">Clips · 8s each</div><div class="clips"><i></i><i></i><i></i><i></i></div></div>
+        <svg class="arrow" viewBox="0 0 100 60" fill="none"><path d="M4 50 C 30 10, 60 4, 90 22" stroke="#e8b84a" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 5"/><path d="M80 12 L91 22 L77 27" stroke="#e8b84a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="peek"><img src="assets/pfp.svg" alt=""><span class="tag">@Tajudeen</span></div>
+    </div>
+  </div>
+  <div class="strip"><div class="track">{{MARQUEE}}{{MARQUEE}}</div></div>
+</header>
+
+<section id="inside">
+  <div class="wrap">
+    <div class="sec-k reveal">Inside the kit</div>
+    <h2 class="reveal">Eight chapters. <span class="serif" style="color:var(--gold2)">No fluff.</span></h2>
+    <p class="sec-sub reveal">Each chapter is a short set of steps plus the exact prompts to paste. Works with free and cheap tools you already have on your phone.</p>
+    <div class="chapters">{{CHAPTER_CARDS}}</div>
+  </div>
+</section>
+
+<section id="unlock" class="unlock">
+  <div class="glow" style="width:600px;height:400px;left:50%;top:30%;margin-left:-300px;background:rgba(232,184,74,.08)"></div>
+  <div class="wrap">
+    <div class="sec-k reveal">Get the kit</div>
+    <h2 class="reveal">Three steps. <span class="serif" style="color:var(--gold2)">Then it's yours.</span></h2>
+    <p class="sec-sub reveal">It's free. All I ask is that you find the post and follow along for the next one.</p>
+
+    <div class="unlock-box reveal">
+      <div class="prog"><div class="track2"><div class="fill" id="fill"></div></div><span id="progtxt">0 of 3 done</span></div>
+
+      <div class="step active" id="s1">
+        <div class="dot">1</div>
+        <div>
+          <h3>Paste the post link</h3>
+          <p>Open my post about the kit on X, tap <b>Share → Copy link</b>, and paste it here.</p>
+          <form class="field" id="f1" novalidate>
+            <input id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://x.com/Tajudeen/status/…" aria-label="Post link">
+            <button class="btn btn-gold" type="submit">Check link</button>
+          </form>
+          <div class="msg" id="m1" role="status"></div>
+        </div>
+      </div>
+
+      <div class="step wait" id="s2">
+        <div class="dot">2</div>
+        <div>
+          <h3>Follow @Tajudeen on X</h3>
+          <p>New kits and breakdowns drop there first. Follow, then come back to this tab.</p>
+          <div class="row-btns">
+            <a class="btn btn-ghost" id="follow" href="https://x.com/intent/follow?screen_name=Tajudeen" target="_blank" rel="noopener">Follow @Tajudeen ↗</a>
+            <button class="btn btn-gold" id="unlockBtn" disabled>I followed — unlock</button>
+          </div>
+          <div class="msg" id="m2" role="status"></div>
+        </div>
+      </div>
+
+      <div class="step wait" id="s3">
+        <div class="dot">3</div>
+        <div>
+          <h3>Open the kit</h3>
+          <p>The full guide opens on this page, with every prompt ready to copy, plus the PDF playbook to keep.</p>
+          <div class="row-btns">
+            <a class="btn btn-gold" href="#guide" id="openBtn">Open the guide ↓</a>
+            <a class="btn btn-ghost" href="assets/the-ai-ugc-kit-by-tajudeen.pdf" download>Download PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <div class="guide-head">
+      <div>
+        <div class="sec-k">Unlocked</div>
+        <h2>The AI UGC Kit <span class="serif" style="color:var(--gold2)">— full guide</span></h2>
+        <p class="sec-sub">Work through it in order the first time. After that, jump straight to the chapter you need. Anything in [brackets] is yours to fill in.</p>
+      </div>
+      <a class="btn btn-ghost" href="assets/the-ai-ugc-kit-by-tajudeen.pdf" download>Download PDF playbook</a>
+    </div>
+    <div class="acc">{{GUIDE}}</div>
+    <div class="extras">
+      <div class="box check"><h3>Video checklist</h3>{{CHECKLIST}}</div>
+      <div class="box"><h3>{{RULES_TITLE}}</h3><ul class="rules">{{RULES}}</ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="https://x.com/Tajudeen" target="_blank" rel="noopener"><img src="assets/pfp.svg" alt=""><span>Tajudeen<br><small style="display:inline">@Tajudeen on X</small></span></a>
+    <p>The AI UGC Kit by Tajudeen · free to use, please don't resell · <a href="#main">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* caption karaoke on the phone */
+  var lines=[["Stop","scrolling —","this","creator","isn't","real."],["Same","face.","Same","voice.","Every","clip."],["Here's","the","whole","kit,","free."]];
+  var hot={"real.":1,"face.":1,"voice.":1,"free.":1};
+  var cap=document.getElementById('cap'),bar=document.getElementById('bar'),li=0;
+  function playLine(){
+    var w=lines[li%lines.length];cap.innerHTML=w.map(function(x){return '<span'+(hot[x]?' class="hot"':'')+'>'+x+'</span>'}).join(' ');
+    var s=cap.querySelectorAll('span'),i=0;
+    var t=setInterval(function(){if(i<s.length){s[i].classList.add('on');i++}else{clearInterval(t);setTimeout(function(){li++;playLine()},1100)}},reduce?0:300);
+  }
+  playLine();
+  var start=Date.now();(function tick(){bar.style.width=(((Date.now()-start)%14000)/140)+'%';requestAnimationFrame(tick)})();
+
+  /* 3D parallax: pointer on desktop, gentle idle sway on touch */
+  var rig=document.getElementById('rig'),stage=document.getElementById('stage');
+  if(!reduce){
+    var tx=0,ty=0,cx=0,cy=0,pointer=false;
+    window.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;pointer=true;var r=stage.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*18;ty=-((e.clientY-r.top)/r.height-.5)*14});
+    (function loop(t){if(!pointer){tx=Math.sin(t/2200)*8;ty=Math.cos(t/2800)*5}cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;rig.style.transform='rotateY('+cx+'deg) rotateX('+cy+'deg)';requestAnimationFrame(loop)})(0);
+    /* chapter cards tilt */
+    document.querySelectorAll('.ch').forEach(function(c){
+      c.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=c.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+x*8+'deg) rotateX('+(-y*8)+'deg) translateZ(6px)'});
+      c.addEventListener('pointerleave',function(){c.style.transform=''});
+    });
+  }
+
+  /* reveal + counters */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(el.classList.contains('ch')?(i%2)*80:0)+'ms';io.observe(el)});
+  document.querySelectorAll('[data-count]').forEach(function(el){var n=+el.dataset.count,k=0;if(reduce){el.textContent=n;return}var t=setInterval(function(){k++;el.textContent=Math.round(n*k/30);if(k>=30)clearInterval(t)},30)});
+
+  /* unlock flow */
+  var s1=document.getElementById('s1'),s2=document.getElementById('s2'),s3=document.getElementById('s3');
+  var fill=document.getElementById('fill'),pt=document.getElementById('progtxt');
+  var m1=document.getElementById('m1'),m2=document.getElementById('m2');
+  var ub=document.getElementById('unlockBtn'),guide=document.getElementById('guide');
+  var RE=/^https?:\/\/(www\.|mobile\.)?(x|twitter)\.com\/tajudeen\/status\/\d+/i;
+  function prog(n){fill.style.width=(n/3*100)+'%';pt.textContent=n+' of 3 done'}
+  function set(el,state){el.classList.remove('wait','active','done');el.classList.add(state)}
+  function toStep2(){set(s1,'done');set(s2,'active');prog(1)}
+  function unlock(scroll){set(s1,'done');set(s2,'done');set(s3,'done');prog(3);guide.classList.add('open');store.set('tjugc_unlocked','1');if(scroll)setTimeout(function(){guide.scrollIntoView({behavior:reduce?'auto':'smooth'})},250)}
+
+  document.getElementById('f1').addEventListener('submit',function(e){
+    e.preventDefault();var v=document.getElementById('link').value.trim();
+    if(!v){m1.className='msg err';m1.textContent='Paste the link to the post first.';return}
+    if(!RE.test(v)){m1.className='msg err';m1.textContent='That doesn\'t look like a link to a @Tajudeen post. It should start with x.com/Tajudeen/status/…';return}
+    m1.className='msg ok';m1.textContent='✓ Post link added';store.set('tjugc_link','1');toStep2();
+  });
+  var opened=false;
+  function armUnlock(){if(!opened)return;ub.disabled=false;m2.className='msg ok';m2.textContent='Welcome back — tap unlock.'}
+  document.getElementById('follow').addEventListener('click',function(){opened=true;setTimeout(armUnlock,3500)});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')armUnlock()});
+  ub.addEventListener('click',function(){unlock(true)});
+  document.getElementById('openBtn').addEventListener('click',function(e){e.preventDefault();guide.scrollIntoView({behavior:reduce?'auto':'smooth'})});
+
+  if(store.get('tjugc_unlocked')==='1'){m1.className='msg ok';m1.textContent='✓ Post link added';unlock(false)}
+  else if(store.get('tjugc_link')==='1'){m1.className='msg ok';m1.textContent='✓ Post link added';toStep2()}
+
+  /* copy buttons */
+  document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+    var txt=b.closest('.prompt').querySelector('pre').textContent;
+    function done(){b.textContent='Copied ✓';b.classList.add('ok');setTimeout(function(){b.textContent='Copy';b.classList.remove('ok')},1600)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback)}else fallback();
+    function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}
+  })});
+
+  /* checklist memory */
+  document.querySelectorAll('.check input').forEach(function(c,i){var k='tjugc_c'+i;if(store.get(k)==='1')c.checked=true;c.addEventListener('change',function(){store.set(k,c.checked?'1':'0')})});
+})();
+</script>
+</body>
+</html>
