@@ -153,6 +153,40 @@ h2{font-size:clamp(36px,6vw,64px);line-height:.98;letter-spacing:-.04em;font-wei
 .pill{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
 .ch .lock{position:absolute;right:20px;top:22px;color:var(--dim)}
 
+/* bonus + extras */
+.bonus{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.bcard .big{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--gold2);line-height:1}
+.bcard h3{font-size:17px;margin-top:10px;letter-spacing:-.01em}
+.bcard p{font-size:14px;color:var(--mute);margin-top:4px}
+.show{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.show figure{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.show video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+.show figcaption{padding:12px 16px;font-size:14px;color:var(--mute)}
+.xsec{margin-top:56px}
+.xsec>h3{font-size:clamp(26px,4vw,36px);letter-spacing:-.03em;line-height:1.05}
+.xsec>p{color:var(--mute);margin-top:8px;max-width:620px}
+.wex{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:8px 22px}
+.wrow{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:16px 0;border-top:1px dashed var(--line)}
+.wrow:first-child{border-top:0}
+.wrow b{color:var(--gold2);font-size:14px}
+.wrow div{white-space:pre-line;font-size:15px;color:#ddd6ca}
+.hooks{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.hgrp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.hgrp h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin-bottom:8px}
+.hook{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px dashed var(--line);color:var(--ink);font:15px "Inter Tight",sans-serif;padding:10px 0;cursor:pointer}
+.hook:first-of-type{border-top:0}
+.hook:hover{color:var(--gold2)}
+.hook.ok{color:var(--gold)}
+.note{margin-top:12px;font-size:14px;color:var(--mute);border-left:2px solid var(--gold);padding-left:12px}
+.tools{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.trow{display:grid;grid-template-columns:1.1fr 1.6fr 1.6fr .9fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:14px}
+.trow.h{background:none;border:0;padding:0 18px;font-size:12px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.trow b{font-size:15px}
+.trow span{color:var(--mute)}
+.trow .c{color:var(--gold2);font-weight:600}
+.trow i{display:none;font-style:normal;color:var(--dim);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+
 /* unlock */
 .unlock{position:relative;overflow:hidden}
 .unlock-box{position:relative;margin-top:40px;background:linear-gradient(180deg,#141217,#0d0c10);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,4vw,40px);overflow:hidden}
@@ -226,6 +260,10 @@ footer p{color:var(--dim);font-size:13px}
   .hero .wrap{grid-template-columns:1fr}
   .stage{height:520px;margin-top:10px}
   .chapters,.extras{grid-template-columns:1fr}
+  .bonus{grid-template-columns:1fr 1fr}
+  .show{grid-template-columns:1fr 1fr}
+  .wrow{grid-template-columns:1fr;gap:4px}
+  .trow{grid-template-columns:1fr;gap:6px}.trow.h{display:none}.trow i{display:block;margin-top:4px}
   .navlinks a:not(.btn){display:none}
 }
 @media (max-width:480px){
@@ -268,7 +306,7 @@ footer p{color:var(--dim);font-size:13px}
   <div class="glow" style="width:360px;height:360px;left:-160px;top:260px;background:rgba(156,116,36,.14)"></div>
   <div class="wrap">
     <div>
-      <div class="eyebrow"><i></i> Free · {{N_CHAPTERS}} chapters · PDF playbook</div>
+      <div class="eyebrow"><i></i> Free · {{N_CHAPTERS}} chapters · hook bank · PDF playbook</div>
       <h1>AI creators that feel <span class="marker serif">real.</span></h1>
       <p class="lede">The AI UGC Kit takes you from a blank page to a <b>talking AI creator video</b>: the script, a face you can reuse, a voice that stays the same, and an edit that feels human. <b>{{N_PROMPTS}} copy-ready prompts</b> included.</p>
       <div class="cta-row">
@@ -277,8 +315,8 @@ footer p{color:var(--dim);font-size:13px}
       </div>
       <div class="stats">
         <div><b data-count="{{N_CHAPTERS}}">0</b>chapters</div>
-        <div><b data-count="{{N_STEPS}}">0</b>steps</div>
         <div><b data-count="{{N_PROMPTS}}">0</b>prompts</div>
+        <div><b data-count="{{N_HOOKS}}">0</b>hooks</div>
       </div>
     </div>
 
@@ -319,11 +357,14 @@ footer p{color:var(--dim);font-size:13px}
 <section id="inside">
   <div class="wrap">
     <div class="sec-k reveal">Inside the kit</div>
-    <h2 class="reveal">Eight chapters. <span class="serif" style="color:var(--gold2)">No fluff.</span></h2>
+    <h2 class="reveal">{{N_WORD}} chapters. <span class="serif" style="color:var(--gold2)">No fluff.</span></h2>
     <p class="sec-sub reveal">Each chapter is a short set of steps plus the exact prompts to paste. Works with free and cheap tools you already have on your phone.</p>
     <div class="chapters">{{CHAPTER_CARDS}}</div>
+    <div class="sec-k reveal" style="margin-top:56px">Also inside</div>
+    <div class="bonus">{{BONUS_CARDS}}</div>
   </div>
 </section>
+{{SHOWCASE}}
 
 <section id="unlock" class="unlock">
   <div class="glow" style="width:600px;height:400px;left:50%;top:30%;margin-left:-300px;background:rgba(232,184,74,.08)"></div>
@@ -387,6 +428,7 @@ footer p{color:var(--dim);font-size:13px}
       <a class="btn btn-ghost" href="assets/the-ai-ugc-kit-by-tajudeen.pdf" download>Download PDF playbook</a>
     </div>
     <div class="acc">{{GUIDE}}</div>
+    {{EXTRAS_GUIDE}}
     <div class="extras">
       <div class="box check"><h3>Video checklist</h3>{{CHECKLIST}}</div>
       <div class="box"><h3>{{RULES_TITLE}}</h3><ul class="rules">{{RULES}}</ul></div>
@@ -470,6 +512,11 @@ footer p{color:var(--dim);font-size:13px}
     function done(){b.textContent='Copied ✓';b.classList.add('ok');setTimeout(function(){b.textContent='Copy';b.classList.remove('ok')},1600)}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback)}else fallback();
     function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}
+  })});
+
+  document.querySelectorAll('.hook').forEach(function(b){b.addEventListener('click',function(){
+    var txt=b.textContent;function ok(){b.classList.add('ok');var o=b.textContent;b.textContent='Copied ✓';setTimeout(function(){b.textContent=o;b.classList.remove('ok')},1200)}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,function(){});
   })});
 
   /* checklist memory */

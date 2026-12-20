@@ -1,13 +1,14 @@
 """Builds index.html and the PDF playbook from kit.py.  Run: python3 build/build.py"""
 import html, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from kit import CHAPTERS, RULES, CHECKLIST, TITLE, TAGLINE, counts
+from kit import CHAPTERS, RULES, CHECKLIST, TITLE, TAGLINE, WORKED_EXAMPLE, HOOKS, NICHES, NICHE_NOTE, TOOLS, SHOWCASE, counts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = os.path.join(ROOT, "assets")
 os.makedirs(A, exist_ok=True)
 e = html.escape
-NC, NS, NP = counts()
+NC, NS, NP, NH = counts()
+WORDS = {8:'Eight',9:'Nine',10:'Ten',11:'Eleven',12:'Twelve'}
 
 LOCK = '<svg class="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>'
 
@@ -28,9 +29,34 @@ rules = "".join(f"<li>{e(x)}</li>" for x in RULES["items"])
 marquee = "".join(f"<span><em>{w}</em></span>" for w in ["Script", "Face", "Scenes", "Voice", "Clips", "Edit", "Post"])
 wave = "".join(f'<i style="height:{h}px;animation-delay:{i*0.09:.2f}s"></i>' for i, h in enumerate([8, 16, 22, 12, 18, 9, 20, 14, 7]))
 
+bonus = "".join(f'<div class="bcard reveal"><div class="big">{b}</div><h3>{e(h)}</h3><p>{e(d)}</p></div>' for b, h, d in [
+    (str(NH), "Hook bank", "Opening lines sorted by video type. Tap one to copy it."),
+    ("1", "Full worked example", "One real video taken from idea to export, every prompt shown."),
+    (str(len(NICHES)), "Niche prompt packs", "Ready-made frames, clips and B-roll for " + ", ".join(n.split(" ")[0].lower() for n, _ in NICHES[:4]) + " and more."),
+    ("$", "Tools & costs", "What's free, what's worth paying for, and roughly how much."),
+])
+
+if SHOWCASE:
+    figs = "".join(f'<figure class="reveal"><video src="{e(v["video"])}" poster="{e(v.get("poster",""))}" muted loop playsinline preload="metadata" controls></video><figcaption>{e(v.get("title",""))}</figcaption></figure>' for v in SHOWCASE)
+    showcase = f'<section id="examples"><div class="wrap"><div class="sec-k reveal">Showcase</div><h2 class="reveal">Made with <span class="serif" style="color:var(--gold2)">this kit.</span></h2><p class="sec-sub reveal">Every one of these came from the prompts inside. No cameras, no actors.</p><div class="show">{figs}</div></div></section>'
+else:
+    showcase = ""
+
+we = "".join(f'<div class="wrow"><b>{e(k)}</b><div>{e(v)}</div></div>' for k, v in WORKED_EXAMPLE["parts"])
+hooks = "".join(f'<div class="hgrp"><h4>{e(k)}</h4>' + "".join(f'<button class="hook" type="button">{e(h)}</button>' for h in v) + '</div>' for k, v in HOOKS.items())
+niche = "".join(f'<details class="gch"><summary><span class="num">{i+1:02d}</span><div><h3>{e(n)}</h3><p>{len(ps)} prompts · swap in your product</p></div><span class="plus">+</span></summary><div class="gbody">'
+                + "".join(f'<div class="prompt"><div class="ph"><span>Prompt · {e(t2)}</span><button class="copy" type="button">Copy</button></div><pre>{e(p2)}</pre></div>' for t2, p2 in ps) + '</div></details>' for i, (n, ps) in enumerate(NICHES))
+tools = ('<div class="trow h"><span>Step</span><span>Free</span><span>Paid</span><span>Cost</span></div>' +
+         "".join(f'<div class="trow"><b>{e(a)}</b><span><i>Free</i>{e(b)}</span><span><i>Paid</i>{e(c2)}</span><span class="c"><i>Cost</i>{e(d)}</span></div>' for a, b, c2, d in TOOLS["rows"]))
+extras_guide = (f'<div class="xsec"><div class="sec-k">Worked example</div><h3>{e(WORKED_EXAMPLE["title"])}</h3><p>{e(WORKED_EXAMPLE["intro"])}</p><div class="wex">{we}</div></div>'
+    f'<div class="xsec"><div class="sec-k">Hook bank</div><h3>{NH} openers that stop the scroll</h3><p>Tap any line to copy it. Swap the [brackets] for your product, then run it through the Hook sharpener prompt in chapter 02.</p><div class="hooks">{hooks}</div></div>'
+    f'<div class="xsec"><div class="sec-k">Prompt library</div><h3>Ready-made prompts by niche</h3><p>Pair these with your identity card from chapter 03.</p><div class="acc" style="margin-top:20px">{niche}</div><p class="note">{e(NICHE_NOTE)}</p></div>'
+    f'<div class="xsec"><div class="sec-k">Tools &amp; costs</div><h3>What you need, and what it costs</h3><p>{e(TOOLS["asof"])}</p><div class="tools">{tools}</div><p class="note">{e(TOOLS["tip"])}</p></div>')
+
 t = open(os.path.join(ROOT, "build", "template.html"), encoding="utf-8").read()
 for k, v in {"CHAPTER_CARDS": cards, "GUIDE": guide, "CHECKLIST": checklist, "RULES_TITLE": e(RULES["title"]), "RULES": rules,
-             "MARQUEE": marquee, "WAVE": wave, "N_CHAPTERS": str(NC), "N_STEPS": str(NS), "N_PROMPTS": str(NP)}.items():
+             "MARQUEE": marquee, "WAVE": wave, "N_CHAPTERS": str(NC), "N_STEPS": str(NS), "N_PROMPTS": str(NP),
+             "N_HOOKS": str(NH), "N_WORD": WORDS.get(NC, str(NC)), "BONUS_CARDS": bonus, "SHOWCASE": showcase, "EXTRAS_GUIDE": extras_guide}.items():
     t = t.replace("{{" + k + "}}", v)
 assert "{{" not in t
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(t)
@@ -100,7 +126,7 @@ c.setFillColor(INK); c.setFont("B", 52); c.drawString(M, H - 330, "The AI"); c.d
 c.setFillColor(GOLD); c.setFont("I", 26); c.drawString(M, H - 428, "by Tajudeen")
 y = para(H - 480, TAGLINE, size=13, color=MUTE, width=360)
 c.setFillColor(INK); c.setFont("B", 22)
-for i, (n, l) in enumerate([(NC, "chapters"), (NS, "steps"), (NP, "prompts")]):
+for i, (n, l) in enumerate([(NC, "chapters"), (NP, "prompts"), (NH, "hooks")]):
     x = M + i * 120
     c.setFont("B", 26); c.setFillColor(INK); c.drawString(x, 150, str(n))
     c.setFont("R", 10); c.setFillColor(MUTE); c.drawString(x, 134, l)
@@ -116,7 +142,8 @@ for ch in CHAPTERS:
     c.setFont("B", 14); c.setFillColor(INK); c.drawString(M + 56, y + 6, ch["title"])
     c.setFont("R", 10); c.setFillColor(MUTE); c.drawString(M + 56, y - 9, ch["sum"][:95])
     y -= 52
-c.setFont("B", 14); c.setFillColor(INK); c.drawString(M + 56, y + 6, "Checklist + before you post")
+for lab in ["Worked example", "Hook bank", "Prompt library by niche", "Tools & costs", "Checklist + before you post"]:
+    c.setFont("B", 12); c.setFillColor(INK); c.drawString(M + 56, y + 6, lab); y -= 22
 
 # chapters
 for ch in CHAPTERS:
@@ -141,6 +168,58 @@ for ch in CHAPTERS:
         c.setFont("M", 9); c.setFillColor(HexColor("#d9d2c6"))
         for ln in lines: c.drawString(M + 14, yy, ln); yy -= 13.5
         y -= h + 12
+
+def prompt_box(y, t, p):
+    lines = simpleSplit(p, "M", 9, W - 2 * M - 28)
+    h = 34 + len(lines) * 13.5
+    if y - h < 60: y = new_page()
+    y -= 6
+    c.setFillColor(CARD); c.setStrokeColor(LINE); c.roundRect(M, y - h, W - 2 * M, h, 10, fill=1, stroke=1)
+    c.setFont("R", 8.5); c.setFillColor(GOLD); c.drawString(M + 14, y - 18, "PROMPT · " + t.upper())
+    yy = y - 36; c.setFont("M", 9); c.setFillColor(HexColor("#d9d2c6"))
+    for ln in lines: c.drawString(M + 14, yy, ln); yy -= 13.5
+    return y - h - 12
+
+def section(title, intro):
+    y = new_page() - 10
+    c.setFont("R", 9); c.setFillColor(GOLD); c.drawString(M, y, "BONUS"); y -= 30
+    y = para(y, title, font="B", size=22, lead=1.25)
+    return para(y - 2, intro, color=MUTE, size=11) - 14
+
+y = section(WORKED_EXAMPLE["title"], WORKED_EXAMPLE["intro"])
+for k, v in WORKED_EXAMPLE["parts"]:
+    if y < 110: y = new_page()
+    c.setStrokeColor(LINE); c.setDash(2, 3); c.line(M, y + 12, W - M, y + 12); c.setDash()
+    y = para(y - 2, k, font="B", size=11, color=GOLD)
+    for ln in v.split("\n"):
+        y = para(y, ln, size=10.5, color=INK)
+    y -= 10
+
+y = section(f"Hook bank: {NH} openers", "Swap the [brackets] for your product, then sharpen with the chapter 02 prompt.")
+for k, v in HOOKS.items():
+    if y < 160: y = new_page()
+    y = para(y, k.upper(), font="B", size=10, color=GOLD) - 2
+    for h in v:
+        y = para(y, "—  " + h, size=10.5) - 1
+    y -= 12
+
+y = section("Prompt library by niche", "Pair these with your identity card from chapter 03. " + NICHE_NOTE)
+for n, ps in NICHES:
+    if y < 200: y = new_page()
+    y = para(y, n, font="B", size=14) - 2
+    for t2, p2 in ps: y = prompt_box(y, t2, p2)
+    y -= 6
+
+y = section("Tools & costs", TOOLS["asof"])
+for a, b, c2, d in TOOLS["rows"]:
+    if y < 130: y = new_page()
+    c.setStrokeColor(LINE); c.setDash(2, 3); c.line(M, y + 12, W - M, y + 12); c.setDash()
+    c.setFont("B", 11.5); c.setFillColor(INK); c.drawString(M, y - 2, a)
+    c.setFont("B", 11); c.setFillColor(GOLD); c.drawRightString(W - M, y - 2, d)
+    y -= 18
+    y = para(y, "Free: " + b, size=10, color=MUTE)
+    y = para(y, "Paid: " + c2, size=10, color=MUTE) - 10
+y = para(y - 6, TOOLS["tip"], size=10.5, color=INK)
 
 # checklist + rules
 y = new_page() - 10
@@ -174,10 +253,10 @@ d.text((80, 90), "FREE KIT · BY @TAJUDEEN", font=font(FR, 26), fill="#e8b84a")
 d.text((80, 150), "AI creators that", font=font(FB, 84), fill="#f4efe6")
 d.polygon([(76, 272), (462, 258), (472, 352), (84, 366)], fill="#e8b84a")
 d.text((96, 262), "feel real.", font=font(FB, 84), fill="#140f04")
-d.text((80, 420), f"{NC} chapters  ·  {NS} steps  ·  {NP} prompts  ·  PDF playbook", font=font(FR, 30), fill="#a59e93")
+d.text((80, 420), f"{NC} chapters  ·  {NP} prompts  ·  {NH} hooks  ·  PDF", font=font(FR, 30), fill="#a59e93")
 pf = Image.open(os.path.join(A, "pfp.jpg")).resize((300, 300), Image.LANCZOS)
 mk = Image.new("L", (300, 300), 0); ImageDraw.Draw(mk).ellipse((0, 0, 299, 299), fill=255)
 d.ellipse((826, 176, 1134, 484), fill="#e8b84a"); og.paste(pf, (830, 180), mk)
 d.rounded_rectangle((880, 470, 1084, 516), 23, fill="#f4efe6"); d.text((902, 476), "@Tajudeen", font=font(FB, 28), fill="#111111")
 og.save(os.path.join(A, "og.png"))
-print("built", NC, NS, NP)
+print("built", NC, NS, NP, NH)

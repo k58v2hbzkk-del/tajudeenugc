@@ -154,3 +154,152 @@ def counts():
     steps = sum(len(c["steps"]) for c in CHAPTERS)
     prompts = sum(len(c["prompts"]) for c in CHAPTERS)
     return len(CHAPTERS), steps, prompts
+
+
+# ───────────────────────── additions ─────────────────────────
+
+CHAPTERS.append({
+    "n": "09",
+    "title": "Turn it into income",
+    "sum": "Brands pay for videos that sell. Here's how to get the first one to say yes.",
+    "steps": [
+        ("Pick one niche first", "Skincare, apps, food, fitness or gadgets. Brands hire someone who already makes videos like theirs, not someone who makes everything."),
+        ("Build a 3-video sample reel", "Make three videos for products in that niche (real products you bought, or a clearly made-up demo brand). Different hooks, same quality. This is your portfolio."),
+        ("Find brands already running ads", "Search the brand on Meta's Ad Library or TikTok's Creative Center. If they're paying for ads, they need fresh videos every week — that's your opening."),
+        ("Pitch with a free sample", "Send one short DM or email with a 10-second sample made for their product. Showing beats telling."),
+        ("Sell packages, not single videos", "Offer 3 videos with 3 hooks each. Brands test angles, so variations are what they actually want — and they're cheap for you to make with AI."),
+        ("Price the rights, not just the video", "Charge a base price per video, then add for extra hooks, for running it as a paid ad, and for how long they can use it. Check current rates on creator marketplaces before you quote."),
+        ("Be upfront that it's AI", "Tell the brand the creator is AI-generated, and make sure the final ad is labelled. Brands that want AI UGC want it for speed and volume — you lose nothing by being honest."),
+        ("Turn one-offs into a retainer", "After the first delivery, offer a monthly set (e.g. 8 videos a month). Steady work beats chasing new clients."),
+    ],
+    "prompts": [
+        ("Pitch message", "Write a short DM (under 70 words) to the marketing lead at [brand], who sells [product]. I make AI UGC videos. Mention one specific thing about their current ads, say I made a 10-second sample for them (attached), and offer a 3-video test package. Friendly, confident, no hype words, end with a simple yes/no question."),
+        ("Brief to scripts", "Here is a brand brief: \"[paste brief]\". Turn it into 3 different 20-second AI UGC scripts, each with a different angle (problem/solution, I tried it, 3 reasons). 45–60 words each, one spoken line per row, plus 3 alternative hooks for each script."),
+    ],
+})
+
+WORKED_EXAMPLE = {
+    "title": "One video, start to finish",
+    "intro": "Here's the whole kit applied to one video, so you can see what each step actually produces. The product is made up for the example — swap in your own.",
+    "parts": [
+        ("Idea (ch. 01)", "Format: \"I tried it so you don't have to\". Viewer: people who forget to drink water at work. Promise: by the end, they'll know if a smart bottle is worth it."),
+        ("Script (ch. 02)", "1. \"I tried a water bottle that nags you to drink.\"\n2. \"It glows every hour if you haven't had a sip.\"\n3. \"Week one I hated it. Week two I stopped getting 4pm headaches.\"\n4. \"Would you let a bottle boss you around?\""),
+        ("Identity card (ch. 03)", "Late 20s · warm brown skin · short black twists · dark brown eyes · thin gold hoop earrings · oversized cream hoodie."),
+        ("Frame for line 1 (ch. 04)", "Same person as the reference image (late 20s, warm brown skin, short black twists, thin gold hoops, oversized cream hoodie). Sitting at a home desk holding a matte black water bottle up to the camera, slightly sceptical expression. Window light from the left, late afternoon. Phone selfie framing, chest-up, eye-level, slight handheld feel. 9:16."),
+        ("Voice (ch. 05)", "Warm, late 20s, neutral accent, slightly fast, dry sense of humour, sounds like a voice note to a friend."),
+        ("Clip for line 1 (ch. 06)", "Handheld phone selfie video, slight shake. The person from the image lifts the bottle a little and says, in a warm, slightly fast, dry-humoured voice: \"I tried a water bottle that nags you to drink.\" Raises one eyebrow on \"nags\". Room tone only. Keep the face identical to the starting image."),
+        ("B-roll (ch. 06)", "Close-up of a matte black water bottle on a wooden desk, a soft ring of light glowing around the lid, late afternoon window light, slow push-in, no people, no text, 9:16, 4 seconds."),
+        ("Edit (ch. 07)", "4 talking clips in order → trim dead air → bottle B-roll over the cut between lines 2 and 3 → captions 3–4 words at a time → quiet lo-fi music under the voice → export 1080 × 1920."),
+        ("Post (ch. 07)", "First line: \"I let a water bottle boss me around for 2 weeks\". Caption: two lines on what changed. Comment question: \"Would you keep it or throw it out the window?\" Labelled as AI."),
+    ],
+}
+
+HOOKS = {
+    "I tried it": [
+        "I tried this for 7 days so you don't have to.",
+        "I didn't expect this to actually work.",
+        "I was wrong about this.",
+        "I gave this one week. Here's what happened.",
+        "Everyone told me to try this. So I did.",
+        "I almost returned this. Glad I didn't.",
+        "Honest review after 30 days.",
+        "This cost me $12 and changed my mornings.",
+    ],
+    "Mistakes": [
+        "Stop doing this if you want [result].",
+        "You're probably using this wrong.",
+        "3 mistakes I made so you don't have to.",
+        "This is why your [thing] isn't working.",
+        "Nobody tells you this about [topic].",
+        "I wasted months doing this the hard way.",
+        "If you're still doing this, read this first.",
+        "The one thing I'd change if I started again.",
+    ],
+    "Question": [
+        "Is it just me, or is [thing] overrated?",
+        "Why does nobody talk about this?",
+        "Would you pay [price] for this?",
+        "Be honest — have you ever done this?",
+        "What would you do with an extra hour a day?",
+        "Can a [cheap thing] beat a [expensive thing]?",
+        "Do you actually need [product]? Let's see.",
+        "Which one would you pick?",
+    ],
+    "Product demo": [
+        "Watch what happens when I [action].",
+        "This is the [product] everyone's been asking about.",
+        "Here's what [price] gets you.",
+        "Three things this does that I didn't know I needed.",
+        "Let me show you something cool.",
+        "I can't believe this fits in my pocket.",
+        "This replaced two things on my desk.",
+        "The feature nobody mentions in the ads.",
+    ],
+    "Before / after": [
+        "Day 1 vs day 30.",
+        "This is what changed in two weeks.",
+        "Same room. One change.",
+        "Before I found this, I [problem].",
+        "My [thing] used to look like this.",
+        "What a difference one small habit makes.",
+        "I tracked this for a month. Here are the numbers.",
+        "Left is last month. Right is today.",
+    ],
+}
+
+NICHES = [
+    ("Skincare & beauty", [
+        ("Scene frame", "Same person as the reference image ([identity card]). Standing at a bathroom mirror in soft morning light, holding a small [product type] bottle near their cheek, bare-faced with a natural glow, a few real skin details visible. Phone selfie framing, chest-up. 9:16."),
+        ("Talking clip", "Handheld selfie video. The person taps a little [product] onto their cheek and says: \"[script line]\". Natural, relaxed, like a morning routine video. Room tone only. Keep the face identical."),
+        ("B-roll", "Macro shot of a drop of [serum/cream] on a fingertip, soft bathroom light, slow rack focus, no text, 9:16, 3 seconds."),
+    ]),
+    ("Apps & software", [
+        ("Scene frame", "Same person as the reference image ([identity card]). Sitting on a sofa holding a phone towards the camera with the screen slightly angled, curious smile, evening lamp light. Phone selfie framing. 9:16."),
+        ("Talking clip", "Handheld selfie video. The person glances at their phone, then back to camera and says: \"[script line]\". Small nod on \"[word]\". Room tone only. Keep the face identical."),
+        ("B-roll", "Over-the-shoulder shot of a thumb scrolling a clean, generic app screen on a phone, shallow depth of field, cosy evening light, no readable text, 9:16, 4 seconds. (Replace with a real screen recording of the app in the edit.)"),
+    ]),
+    ("Food & drink", [
+        ("Scene frame", "Same person as the reference image ([identity card]). Standing at a kitchen counter with [dish/drink] in front of them, mid-laugh, warm daylight from a side window. Phone selfie framing, waist-up. 9:16."),
+        ("Talking clip", "Handheld selfie video. The person takes a small bite/sip, pauses, then says: \"[script line]\". Genuine reaction, eyebrows up. Light kitchen ambience. Keep the face identical."),
+        ("B-roll", "Close-up of [dish/drink] being [poured/plated/cut], steam or condensation visible, warm daylight, slow motion, no text, 9:16, 3 seconds."),
+    ]),
+    ("Fitness & wellness", [
+        ("Scene frame", "Same person as the reference image ([identity card]) in simple workout clothes, sitting on a gym bench or living-room floor, slightly out of breath, natural light. Phone propped on the floor, low angle. 9:16."),
+        ("Talking clip", "Phone-on-the-floor video, steady. The person wipes their forehead and says: \"[script line]\". Relaxed, honest, a little tired. Room tone only. Keep the face identical."),
+        ("B-roll", "Close-up of hands [using the product, e.g. adjusting a resistance band / opening a shaker bottle], natural light, handheld, no text, 9:16, 3 seconds."),
+    ]),
+    ("Tech gadgets", [
+        ("Scene frame", "Same person as the reference image ([identity card]) at a tidy desk, holding [gadget] up beside their face, impressed expression, soft monitor glow plus window light. Phone selfie framing. 9:16."),
+        ("Talking clip", "Handheld selfie video. The person turns [gadget] in their hand and says: \"[script line]\". Points at it on \"[word]\". Room tone only. Keep the face identical."),
+        ("B-roll", "Slow orbit around [gadget] on a desk mat, crisp light, shallow depth of field, no logos, no text, 9:16, 4 seconds."),
+    ]),
+    ("Fashion & accessories", [
+        ("Scene frame", "Same person as the reference image ([identity card]), full-length mirror selfie in a bedroom, wearing [item], one hand on hip, daylight. Phone visible in the mirror. 9:16."),
+        ("Talking clip", "Mirror selfie video. The person does a small turn to show [item], then says: \"[script line]\". Confident, playful. Room tone only. Keep the face identical."),
+        ("B-roll", "Close-up detail of [item]'s [fabric/stitching/clasp], hand brushing over it, daylight, slow motion, no text, 9:16, 3 seconds."),
+    ]),
+]
+
+NICHE_NOTE = "Don't let your AI creator make claims you can't back up — no \"cures\", \"guaranteed results\" or fake before/after for health and beauty products."
+
+TOOLS = {
+    "asof": "Prices checked December 2026 (US, monthly billing). They change often and vary by country — check before you pay.",
+    "rows": [
+        ("Script & prompts", "Claude, ChatGPT or Gemini (free tiers)", "Any one paid chat plan", "Free – about $20/mo"),
+        ("Creator face & frames", "Gemini image (\"Nano Banana\") on the free plan, with daily limits", "Google AI Pro, or Midjourney", "Free – about $20/mo"),
+        ("Talking clips with audio", "Google Flow: 50 free credits a day", "Google AI Pro: $19.99/mo, +1,000 Flow credits", "Free – $19.99/mo"),
+        ("Talking clips (alternative)", "Kling free tier: daily credits, watermark, no commercial use", "Kling Standard: from $6.99 first month, then $8.80/mo", "Free – ~$9/mo"),
+        ("Voice", "ElevenLabs Free: 10k credits/mo (no commercial use)", "ElevenLabs Starter $6/mo · Creator $22/mo", "Free – $22/mo"),
+        ("Editing & captions", "CapCut free", "CapCut Standard $9.99/mo (mobile) · Pro $19.99/mo", "Free – $19.99/mo"),
+    ],
+    "tip": "Start free. The first paid upgrade worth making is the video tool, because that's where free limits run out first. If you'll sell videos to brands, pay for plans that allow commercial use.",
+}
+
+SHOWCASE = []  # e.g. {"video": "assets/showcase/1.mp4", "poster": "assets/showcase/1.jpg", "title": "Smart bottle — I tried it"}
+
+
+def counts():
+    steps = sum(len(c["steps"]) for c in CHAPTERS)
+    prompts = sum(len(c["prompts"]) for c in CHAPTERS) + sum(len(p) for _, p in NICHES)
+    hooks = sum(len(v) for v in HOOKS.values())
+    return len(CHAPTERS), steps, prompts, hooks
