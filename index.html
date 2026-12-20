@@ -381,6 +381,7 @@ footer p{color:var(--dim);font-size:13px}
         <div>
           <h3>Paste the post link</h3>
           <p>Open my post about the kit on X, tap <b>Share → Copy link</b>, and paste it here.</p>
+          <div class="row-btns"><a class="btn btn-ghost" href="https://x.com/Tajudeen/status/2134635195995205944" target="_blank" rel="noopener">Open the post ↗</a></div>
           <form class="field" id="f1" novalidate>
             <input id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://x.com/Tajudeen/status/…" aria-label="Post link">
             <button class="btn btn-gold" type="submit">Check link</button>
@@ -487,7 +488,7 @@ footer p{color:var(--dim);font-size:13px}
   var fill=document.getElementById('fill'),pt=document.getElementById('progtxt');
   var m1=document.getElementById('m1'),m2=document.getElementById('m2');
   var ub=document.getElementById('unlockBtn'),guide=document.getElementById('guide');
-  var RE=/^https?:\/\/(www\.|mobile\.)?(x|twitter)\.com\/tajudeen\/status\/\d+/i;
+  var POST='2134635195995205944';var RE=/^(https?:\/\/)?(www\.|mobile\.)?(x|twitter)\.com\/(tajudeen|i\/web)\/status\/(\d+)/i;
   function prog(n){fill.style.width=(n/3*100)+'%';pt.textContent=n+' of 3 done'}
   function set(el,state){el.classList.remove('wait','active','done');el.classList.add(state)}
   function toStep2(){set(s1,'done');set(s2,'active');prog(1)}
@@ -496,7 +497,8 @@ footer p{color:var(--dim);font-size:13px}
   document.getElementById('f1').addEventListener('submit',function(e){
     e.preventDefault();var v=document.getElementById('link').value.trim();
     if(!v){m1.className='msg err';m1.textContent='Paste the link to the post first.';return}
-    if(!RE.test(v)){m1.className='msg err';m1.textContent='That doesn\'t look like a link to a @Tajudeen post. It should start with x.com/Tajudeen/status/…';return}
+    var mm=v.match(RE);if(!mm){m1.className='msg err';m1.textContent='That doesn\'t look like a link to a @Tajudeen post. It should start with x.com/Tajudeen/status/…';return}
+    if(mm[5]!==POST){m1.className='msg err';m1.textContent='That\'s a different post. Tap "Open the post" above, then copy that link.';return}
     m1.className='msg ok';m1.textContent='✓ Post link added';store.set('tjugc_link','1');toStep2();
   });
   var opened=false;
