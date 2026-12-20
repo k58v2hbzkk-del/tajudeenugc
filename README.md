@@ -2,7 +2,9 @@
 
 A free "unlock" page: visitors paste the link to your X post, follow @Tajudeen, and the full AI UGC Kit opens (8 chapters, 33 steps, 13 copy-ready prompts, plus a PDF playbook).
 
-## Put it live (GitHub Pages, free)
+Live at **https://taj-ugc-kit.pages.dev** (Cloudflare Pages, auto-deploys from `main`).
+
+## Backup: GitHub Pages
 1. Open this repo on GitHub → **Settings** → **Pages**.
 2. Under **Build and deployment**, set Source to **Deploy from a branch**, Branch **main**, folder **/ (root)**, then **Save**.
 3. After a minute or two the site is at **https://k58v2hbzkk-del.github.io/tajudeenugc/**
