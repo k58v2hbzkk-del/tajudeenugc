@@ -94,7 +94,7 @@ def crescent(cx, cy, r, cut=None):
 # cover
 bg()
 c.setFillColor(HexColor("#16120a")); c.circle(W - 60, H - 120, 260, fill=1, stroke=0)
-crescent(W - 150, H - 190, 70, HexColor("#16120a"))
+c.saveState(); pth=c.beginPath(); pth.circle(W - 150, H - 190, 82); c.clipPath(pth, stroke=0, fill=0); c.drawImage(os.path.join(A,"pfp.jpg"), W-232, H-272, 164, 164); c.restoreState(); c.setStrokeColor(GOLD); c.setLineWidth(2); c.circle(W - 150, H - 190, 82, fill=0, stroke=1); c.setLineWidth(1)
 c.setFillColor(GOLD); c.setFont("R", 10); c.drawString(M, H - 80, "FREE PLAYBOOK")
 c.setFillColor(INK); c.setFont("B", 52); c.drawString(M, H - 330, "The AI"); c.drawString(M, H - 388, "UGC Kit")
 c.setFillColor(GOLD); c.setFont("I", 26); c.drawString(M, H - 428, "by Tajudeen")
@@ -172,11 +172,12 @@ if not os.path.exists(FB): FB = F + "DejaVuSans-Bold.ttf"
 if not os.path.exists(FR): FR = F + "DejaVuSans.ttf"
 d.text((80, 90), "FREE KIT · BY @TAJUDEEN", font=font(FR, 26), fill="#e8b84a")
 d.text((80, 150), "AI creators that", font=font(FB, 84), fill="#f4efe6")
-d.polygon([(76, 272), (430, 258), (440, 352), (84, 366)], fill="#e8b84a")
+d.polygon([(76, 272), (462, 258), (472, 352), (84, 366)], fill="#e8b84a")
 d.text((96, 262), "feel real.", font=font(FB, 84), fill="#140f04")
 d.text((80, 420), f"{NC} chapters  ·  {NS} steps  ·  {NP} prompts  ·  PDF playbook", font=font(FR, 30), fill="#a59e93")
-cx, cy, r = 980, 330, 130
-d.ellipse((cx - r, cy - r, cx + r, cy + r), fill="#e8b84a")
-d.ellipse((cx - r + 58, cy - r - 45, cx + r + 58, cy + r - 45), fill="#0d0b09")
+pf = Image.open(os.path.join(A, "pfp.jpg")).resize((300, 300), Image.LANCZOS)
+mk = Image.new("L", (300, 300), 0); ImageDraw.Draw(mk).ellipse((0, 0, 299, 299), fill=255)
+d.ellipse((826, 176, 1134, 484), fill="#e8b84a"); og.paste(pf, (830, 180), mk)
+d.rounded_rectangle((880, 470, 1084, 516), 23, fill="#f4efe6"); d.text((902, 476), "@Tajudeen", font=font(FB, 28), fill="#111111")
 og.save(os.path.join(A, "og.png"))
 print("built", NC, NS, NP)
