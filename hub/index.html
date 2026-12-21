@@ -99,6 +99,12 @@ details b{color:var(--ink)}
 .reward .t{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
 .reward h3{font-size:30px;letter-spacing:-.03em;margin-top:8px;line-height:1.05}
 .reward p{color:var(--mute);margin-top:8px;font-size:15px;line-height:1.45}
+.setup{margin-top:14px;background:#0c0b0f;border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:none}
+.setup h4{font-size:15px;margin-bottom:10px}
+.setup ol{margin-left:18px;color:var(--mute);font-size:14.5px;line-height:1.6}
+.setup ol li{margin:6px 0}.setup b{color:var(--ink);font-weight:700}
+.setup .pr{display:flex;gap:8px;align-items:center;margin-top:12px;background:#07060a;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:13px ui-monospace,Menlo,monospace;color:#e4ddd0}
+.setup .pr span{flex:1;min-width:0;overflow-wrap:anywhere}
 .again{display:block;text-align:center;margin-top:14px;font-size:14px;color:var(--mute);background:none;border:0;cursor:pointer;width:100%;font-family:inherit}
 
 footer{text-align:center;color:var(--dim);font-size:13px;margin-top:34px}
@@ -167,6 +173,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;margin-top:34px}
           <p id="rdesc"></p>
           <a class="btn" id="rgo" target="_blank" rel="noopener"></a>
         </div>
+        <div class="setup" id="rsteps"></div>
       </div></div>
       <button class="again" id="again" type="button">Get another file ↺</button>
     </section>
@@ -192,7 +199,12 @@ footer{text-align:center;color:var(--dim);font-size:13px;margin-top:34px}
   function reveal(id){
     var r=R[id];cur=id;
     $('rtag').textContent=r.tag||'Free file';$('rtitle').textContent=r.title;$('rdesc').textContent=r.desc||'';
-    $('rgo').textContent=(r.cta||'Open file')+' →';$('rgo').href=r.url;
+    $('rgo').textContent=(r.cta||'Open file')+(r.download?' ↓':' →');$('rgo').href=r.url;
+    if(r.download){$('rgo').setAttribute('download','');$('rgo').removeAttribute('target')}else{$('rgo').removeAttribute('download');$('rgo').setAttribute('target','_blank')}
+    var st=$('rsteps');
+    if(r.steps&&r.steps.length){st.style.display='block';st.innerHTML='<h4>2-minute setup</h4><ol>'+r.steps.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>'+(r.prompt?'<div class="pr"><span id="ptxt"></span><button class="ghost" type="button" id="pcopy" style="padding:8px 12px">Copy</button></div>':'');
+      if(r.prompt){$('ptxt').textContent=r.prompt;$('pcopy').onclick=function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(r.prompt).then(function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1400)})}}}
+    else{st.style.display='none';st.innerHTML=''}
     var f=$('flipin');f.style.animation='none';f.offsetHeight;f.style.animation='';
     step(3);store.set('tj_followed','1');
   }
