@@ -15,3 +15,8 @@ Live at **https://taj-ugc-kit.pages.dev** (Cloudflare Pages, auto-deploys from `
 - **Which post counts:** step 1 accepts any link that starts with `x.com/Tajudeen/status/` (or twitter.com).
 
 Note: the follow step can't actually check X — it unlocks once the visitor opens the follow page and comes back, same as most pages like this.
+
+## Free-files hub (`hub/`)
+A second site — **tajudeen.pages.dev** — where people paste the link to any @Tajudeen post and get the file for that post.
+- Cloudflare Pages project with **Root directory = `hub`**.
+- Add a file: edit `hub/resources.js` (post number → title, description, link).

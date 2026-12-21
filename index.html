@@ -508,7 +508,8 @@ footer p{color:var(--dim);font-size:13px}
   ub.addEventListener('click',function(){unlock(true)});
   document.getElementById('openBtn').addEventListener('click',function(e){e.preventDefault();guide.scrollIntoView({behavior:reduce?'auto':'smooth'})});
 
-  if(store.get('tjugc_unlocked')==='1'){m1.className='msg ok';m1.textContent='✓ Post link added';unlock(false)}
+  if(location.hash==='#unlocked'){unlock(false);try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(function(){guide.scrollIntoView()},300)}
+  else if(store.get('tjugc_unlocked')==='1'){m1.className='msg ok';m1.textContent='✓ Post link added';unlock(false)}
   else if(store.get('tjugc_link')==='1'){m1.className='msg ok';m1.textContent='✓ Post link added';toStep2()}
 
   /* copy buttons */
