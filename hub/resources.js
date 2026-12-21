@@ -26,4 +26,21 @@ window.RESOURCES = {
     ],
     prompt: "/dossier make a 35s documentary on how the Hoover Dam was cooled",
   },
+  // Waiting for its post link: replace "cartoon-pending" with the post number to switch it on.
+  "cartoon-pending": {
+    title: "Cartoon Shorts Kit — Tajudeen edition",
+    desc: "Make 60-second cartoon skits with Claude: 2D characters acting in a 3D world, voiceover and captions. Built on @caesarscales' open-source kit, with my setup guide, gold captions, 30 skit ideas and a hook pack.",
+    url: "files/cartoon-shorts-kit-tajudeen-edition.zip",
+    download: true,
+    cta: "Download the kit",
+    tag: "Claude kit · ZIP · 23 MB",
+    steps: [
+      "Unzip it and open <b>START_HERE_TAJUDEEN_EDITION.md</b>.",
+      "Install the tools it lists (Python, Node, ffmpeg, Blender) — it needs a computer with a graphics card.",
+      "Open the folder in <b>Claude Code</b> and say: <b>set up this kit and run a quick test render</b>",
+      "Then: <b>make a 60 second cartoon short using idea #3 from packs/30_SKIT_IDEAS.md</b>",
+    ],
+    prompt: "make a 60 second cartoon short using idea #3 from packs/30_SKIT_IDEAS.md",
+    credit: "Original kit by @caesarscales (MIT licence)",
+  },
 };

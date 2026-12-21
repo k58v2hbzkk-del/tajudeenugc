@@ -171,6 +171,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;margin-top:34px}
           <div class="t" id="rtag"></div>
           <h3 id="rtitle"></h3>
           <p id="rdesc"></p>
+          <p id="rcredit" style="font-size:13px;color:#8a8378;margin-top:6px"></p>
           <a class="btn" id="rgo" target="_blank" rel="noopener"></a>
         </div>
         <div class="setup" id="rsteps"></div>
@@ -198,7 +199,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;margin-top:34px}
   }
   function reveal(id){
     var r=R[id];cur=id;
-    $('rtag').textContent=r.tag||'Free file';$('rtitle').textContent=r.title;$('rdesc').textContent=r.desc||'';
+    $('rtag').textContent=r.tag||'Free file';$('rtitle').textContent=r.title;$('rdesc').textContent=r.desc||'';$('rcredit').textContent=r.credit||'';
     $('rgo').textContent=(r.cta||'Open file')+(r.download?' ↓':' →');$('rgo').href=r.url;
     if(r.download){$('rgo').setAttribute('download','');$('rgo').removeAttribute('target')}else{$('rgo').removeAttribute('download');$('rgo').setAttribute('target','_blank')}
     var st=$('rsteps');
